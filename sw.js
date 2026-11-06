@@ -1,5 +1,8 @@
 // Keeps the hub page usable offline. The makers live on their own sites and are not cached here.
-const CACHE = 'roamfolio-v1';
+const CACHE = 'roamfolio-v2';
+// The hub sits at the root of roamfolio.github.io, next to the makers' own sites (/flight-log-2026/ and so on);
+// only the hub's own files are handled here, so the makers always load straight from the network.
+const OWN = p => p === '/' || p === '/index.html' || p === '/manifest.webmanifest' || p.startsWith('/img/') || p.startsWith('/icons/');
 const SHELL = [
   './',
   'index.html',
@@ -25,7 +28,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const url = new URL(req.url);
+  if (req.method !== 'GET' || url.origin !== location.origin || !OWN(url.pathname)) return;
   if (req.mode === 'navigate') {
     // Page: try the network first so updates show up, fall back to the saved copy.
     e.respondWith(

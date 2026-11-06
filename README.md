@@ -1,14 +1,14 @@
 # Roamfolio
 
-**Live: https://reby0318.github.io/roamfolio/**
+**Live: https://roamfolio.github.io/**
 
 Your year, mapped. One home for my map makers: turn your flights, the places you've visited and the cuisines you've tried into maps and 1080×1920 Instagram Stories.
 
 | Maker | What you get | Link |
 |---|---|---|
-| Flight Log | Interactive flight log with route map, Story picture in 5 styles, animated Story, AI import | [Make yours](https://reby0318.github.io/flight-log-2026/make/) |
-| Travel Story | Story of the US states or world countries you've visited, 20+ designs | [Make yours](https://reby0318.github.io/us-travel-story/) |
-| World Food Map | Editorial Story of the cuisines you've tried, with hand-drawn dish stickers | [Make yours](https://reby0318.github.io/world-food-map-site/) |
+| Flight Log | Interactive flight log with route map, Story picture in 5 styles, animated Story, AI import | [Make yours](https://roamfolio.github.io/flight-log-2026/make/) |
+| Travel Story | Story of the US states or world countries you've visited, 20+ designs | [Make yours](https://roamfolio.github.io/us-travel-story/) |
+| World Food Map | Editorial Story of the cuisines you've tried, with hand-drawn dish stickers | [Make yours](https://roamfolio.github.io/world-food-map-site/) |
 
 ## Install it like an app
 

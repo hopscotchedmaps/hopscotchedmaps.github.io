@@ -2,7 +2,7 @@
   "name": "Roamfolio",
   "short_name": "Roamfolio",
   "description": "Your year, mapped: flights, places and food as maps and Instagram Stories.",
-  "id": "/roamfolio/",
+  "id": "/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
