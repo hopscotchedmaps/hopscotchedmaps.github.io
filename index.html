@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roamfolio · Your year, mapped</title>
+<meta name="description" content="Turn your flights, the places you've visited and the cuisines you've tried into maps and Instagram Stories. Free, no account, nothing to install.">
+<meta name="theme-color" content="#eef1f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1524" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Roamfolio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Roamfolio · Your year, mapped">
+<meta property="og:description" content="Flights, states and food: make your own map and Instagram Story in a few taps.">
+<meta property="og:image" content="https://reby0318.github.io/roamfolio/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #eef1f5;
+    --surface: #fff;
+    --ink: #1d2b4a;
+    --muted: #5d6b82;
+    --line: #d9dee6;
+    --amber: #e8a33a;
+    --amber-ink: #8a5a12;
+    --navy: #1d2b4a;
+    --shadow: 0 1px 2px rgba(29,43,74,.06), 0 8px 24px rgba(29,43,74,.08);
+    --display: "Big Shoulders Display", Impact, sans-serif;
+    --body: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1524;
+      --surface: #172139;
+      --ink: #eef2f8;
+      --muted: #9aa7bd;
+      --line: #2a3756;
+      --amber-ink: #f2c06d;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.55 var(--body);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand span { font: 800 26px/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+  .install-btn {
+    display: none; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font: 600 14px/1 var(--body); padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .install-btn.show { display: inline-flex; }
+
+  .hero { padding: 32px 0 40px; }
+  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 14px; }
+  h1 { font: 800 clamp(48px, 9vw, 96px)/.92 var(--display); text-transform: uppercase; margin: 0 0 18px; letter-spacing: .005em; }
+  h1 em { font-style: normal; color: var(--amber); }
+  .lede { font-size: clamp(17px, 2.2vw, 20px); color: var(--muted); max-width: 40ch; margin: 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .facts li { font: 500 12px/1 var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+  .makers { display: grid; gap: 20px; grid-template-columns: repeat(3, 1fr); padding-bottom: 48px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card .shot {
+    display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .card .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s ease; }
+  .card:hover .shot img { transform: scale(1.03); }
+  .card .body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .tag { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--amber-ink); margin: 0 0 8px; }
+  .card h2 { font: 800 34px/1 var(--display); text-transform: uppercase; margin: 0 0 8px; }
+  .card p.what { margin: 0 0 12px; color: var(--muted); }
+  .card ul { margin: 0 0 18px; padding: 0; list-style: none; font-size: 14.5px; }
+  .card ul li { padding: 6px 0 6px 22px; border-top: 1px dashed var(--line); position: relative; }
+  .card ul li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 8px; border-radius: 50%; background: var(--amber); }
+  .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px;
+    padding: 0 18px; border-radius: 999px; font: 600 15px/1 var(--body); text-decoration: none;
+    background: var(--navy); color: #fff;
+  }
+  @media (prefers-color-scheme: dark) { .btn { background: var(--amber); color: #1d2b4a; } }
+  .btn:hover { filter: brightness(1.1); }
+  .link { font-weight: 500; font-size: 14.5px; color: var(--muted); text-underline-offset: 3px; }
+  .link:hover { color: var(--ink); }
+
+  .how { border-top: 1px solid var(--line); padding: 40px 0; display: grid; gap: 28px; grid-template-columns: 1fr 1fr; }
+  .how h3 { font: 800 28px/1 var(--display); text-transform: uppercase; margin: 0 0 12px; }
+  .how ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  .how ol li { padding: 3px 0; }
+  .how strong { color: var(--ink); font-weight: 600; }
+  .how p { color: var(--muted); margin: 0 0 10px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+
+  @media (max-width: 900px) { .makers { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 620px) {
+    .wrap { padding: 0 16px; }
+    .hero { padding: 16px 0 28px; }
+    .makers { grid-template-columns: 1fr; gap: 16px; }
+    .card { display: grid; grid-template-columns: 38% 1fr; }
+    .card .shot { aspect-ratio: auto; height: 100%; min-height: 220px; border-bottom: 0; border-right: 1px solid var(--line); }
+    .card .body { padding: 14px 14px 16px; }
+    .card h2 { font-size: 28px; }
+    .card p.what { font-size: 14.5px; }
+    .card ul { display: none; }
+    .btn { min-height: 40px; padding: 0 14px; font-size: 14px; }
+    .how { grid-template-columns: 1fr; padding: 32px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card .shot img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Roamfolio home">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <span>Roamfolio</span>
+    </a>
+    <button class="install-btn" id="install" type="button">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+      Install app
+    </button>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Your year, mapped</p>
+    <h1>Everywhere you've been, <em>one place.</em></h1>
+    <p class="lede">Turn your flights, the places you've visited and the cuisines you've tried into maps and Instagram Stories. A few taps each.</p>
+    <ul class="facts">
+      <li>Free</li>
+      <li>No account</li>
+      <li>No tracking</li>
+      <li>1080 × 1920 Stories</li>
+    </ul>
+  </section>
+
+  <main class="makers" id="makers">
+    <article class="card">
+      <a class="shot" href="https://reby0318.github.io/flight-log-2026/make/" tabindex="-1" aria-hidden="true">
+        <img src="img/flights.jpg" alt="" width="540" height="960" loading="eager">
+      </a>
+      <div class="body">
+        <p class="tag">Flights</p>
+        <h2>Flight Log</h2>
+        <p class="what">Add the flights you took this year and get a route map, a full log and a Story picture.</p>
+        <ul>
+          <li>Interactive flight log with route map</li>
+          <li>Story picture in 5 styles, plus an animated Story</li>
+          <li>Paste your bookings and let AI fill it in</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://reby0318.github.io/flight-log-2026/make/">Make yours →</a>
+          <a class="link" href="https://reby0318.github.io/flight-log-2026/">See an example</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://reby0318.github.io/us-travel-story/" tabindex="-1" aria-hidden="true">
+        <img src="img/states.jpg" alt="" width="540" height="960" loading="lazy">
+      </a>
+      <div class="body">
+        <p class="tag">States &amp; countries</p>
+        <h2>Travel Story</h2>
+        <p class="what">Tap the US states or world countries you've visited and download a Story with your map.</p>
+        <ul>
+          <li>20+ designs, from cream to luxe to night</li>
+          <li>US map by region, or a world atlas</li>
+          <li>AI prompt kit for your own variations</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://reby0318.github.io/us-travel-story/">Make yours →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="shot" href="https://reby0318.github.io/world-food-map-site/" tabindex="-1" aria-hidden="true">
+        <img src="img/food.jpg" alt="" width="540" height="960" loading="lazy">
+      </a>
+      <div class="body">
+        <p class="tag">Food</p>
+        <h2>World Food Map</h2>
+        <p class="what">Tap the cuisines you've tried and get an editorial Story of your food year.</p>
+        <ul>
+          <li>World map shaded by what you've eaten</li>
+          <li>Signature dishes as hand-drawn stickers</li>
+          <li>9 designs, light and night</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="https://reby0318.github.io/world-food-map-site/">Make yours →</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <section class="how" id="install-help">
+    <div>
+      <h3>Put it on your phone</h3>
+      <p>Roamfolio installs like an app: its own icon, full screen, no App Store.</p>
+      <ol>
+        <li><strong>iPhone:</strong> open this page in Safari, tap Share, then <strong>Add to Home Screen</strong>.</li>
+        <li><strong>Android:</strong> open it in Chrome, tap the ⋮ menu, then <strong>Install app</strong>.</li>
+        <li><strong>Computer:</strong> click the install icon at the right of Chrome's or Edge's address bar.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Your data stays yours</h3>
+      <p>There are no accounts, no ads and no analytics. Each maker draws your picture right in your browser, and the download goes straight to your phone or computer.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Roamfolio · made by Ting-yun Wu</span>
+    <a class="link" href="https://github.com/Reby0318/roamfolio">Source on GitHub</a>
+  </footer>
+</div>
+
+<script>
+  // Install button for browsers that support the install prompt (Chrome, Edge, Android).
+  let deferred;
+  const btn = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferred = e;
+    btn.classList.add('show');
+  });
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred = null;
+    btn.classList.remove('show');
+  });
+  window.addEventListener('appinstalled', () => btn.classList.remove('show'));
+
+  if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    document.getElementById('install-help').querySelector('div').hidden = true;
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
