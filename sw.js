@@ -1,6 +1,6 @@
 // Keeps the hub page usable offline. The makers live on their own sites and are not cached here.
-const CACHE = 'roamfolio-v2';
-// The hub sits at the root of roamfolio.github.io, next to the makers' own sites (/flight-log-2026/ and so on);
+const CACHE = 'hopscotched-v1';
+// The hub sits at the root of hopscotchedmaps.github.io, next to the makers' own sites (/flight-log-2026/ and so on);
 // only the hub's own files are handled here, so the makers always load straight from the network.
 const OWN = p => p === '/' || p === '/index.html' || p === '/manifest.webmanifest' || p.startsWith('/img/') || p.startsWith('/icons/');
 const SHELL = [
